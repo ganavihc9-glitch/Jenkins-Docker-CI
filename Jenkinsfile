@@ -18,6 +18,12 @@ pipeline {
                 bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
+        stage('Docker Verification') {
+    steps {
+        bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+        bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" ps'
+    }
+}
 
         stage('3. Build & Tag Docker Image') {
             steps {
